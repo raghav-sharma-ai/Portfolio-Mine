@@ -11,7 +11,11 @@ export default function ProfileHeader() {
         <p className="text-terminal-cyan font-bold text-sm truncate">{profile.name}</p>
         <p className="text-terminal-muted text-xs truncate">{profile.title}</p>
         <div className="flex items-center gap-3 mt-0.5 text-xs">
-          <a href={`https://${profile.github}`} target="_blank" rel="noopener noreferrer" className="text-terminal-blue hover:underline cursor-pointer truncate hidden sm:inline-block">{profile.github}</a>
+          <a href={`https://${profile.github}`} target="_blank" rel="noopener noreferrer" className="text-terminal-blue hover:underline cursor-pointer truncate hidden sm:inline-block">GitHub</a>
+          <span className="text-terminal-muted hidden sm:inline-block">·</span>
+          <a href={`https://${profile.linkedin}`} target="_blank" rel="noopener noreferrer" className="text-terminal-blue hover:underline cursor-pointer truncate hidden sm:inline-block">LinkedIn</a>
+          <span className="text-terminal-muted hidden sm:inline-block">·</span>
+          <a href={`https://${profile.codeforces}`} target="_blank" rel="noopener noreferrer" className="text-terminal-blue hover:underline cursor-pointer truncate hidden sm:inline-block">Codeforces</a>
           <span className="text-terminal-muted hidden sm:inline-block">·</span>
           <span className="text-foreground/50 truncate hidden sm:inline-block">{profile.location}</span>
         </div>

@@ -2,11 +2,12 @@ import { createClient } from '@supabase/supabase-js';
 
 const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
 const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
+const showLeaderboard = import.meta.env.VITE_SHOW_LEADERBOARD === 'true';
 
-if (!supabaseUrl || !supabaseAnonKey) {
-  console.error('Supabase credentials missing in .env file');
+if (showLeaderboard && (!supabaseUrl || !supabaseAnonKey)) {
+  console.warn('Supabase credentials missing in .env file; leaderboard disabled.');
 }
 
-export const supabase = (supabaseUrl && supabaseAnonKey) 
+export const supabase = (supabaseUrl && supabaseAnonKey)
   ? createClient(supabaseUrl, supabaseAnonKey)
   : null as any;

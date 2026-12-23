@@ -4,7 +4,7 @@ import MatrixCanvas from "./terminal/MatrixCanvas";
 import { projects, PROMPT } from "./terminal/terminalData";
 import {
   helpOutput, projectsOutput, projectDetailOutput, infoOutput,
-  educationOutput, experienceOutput, errorOutput, welcomeMessage, themesOutput, skillsOutput, lsOutput, historyOutput,
+  educationOutput, experienceOutput, achievementsOutput, errorOutput, welcomeMessage, themesOutput, AVAILABLE_THEMES, skillsOutput, lsOutput, historyOutput,
   timeOutput, neofetchOutput, PingOutput, TicTacToeOutput, SnakeGameOutput, treeOutput, ContactFormOutput, TrollOutput
 } from "./terminal/terminalOutputs";
 
@@ -36,6 +36,7 @@ function processCommand(
   if (cmd === "skills") return { output: skillsOutput(), newPath: ["skills.txt"] };
   if (cmd === "education") return { output: educationOutput(), newPath: ["education.txt"] };
   if (cmd === "experience" || cmd === "experiense") return { output: experienceOutput(), newPath: ["experience.txt"] };
+  if (cmd === "achievements" || cmd === "achievement") return { output: achievementsOutput(), newPath: ["achievements.txt"] };
   if (cmd === "project" || cmd === "projects") return { output: projectsOutput(), newPath: ["projects"] };
   if (cmd === "ls") return { output: lsOutput(currentPath) };
   if (cmd === "tree") return { output: treeOutput() };
@@ -90,7 +91,7 @@ function processCommand(
 
   if (cmd.startsWith("theme ")) {
     const newTheme = cmd.slice(6).trim();
-    const validThemes = ["default", "dracula", "hacker", "light"];
+    const validThemes: string[] = AVAILABLE_THEMES.map((t) => t.id);
     if (validThemes.includes(newTheme)) {
       setTheme(newTheme);
       return { output: <p className="text-terminal-green text-sm">Theme set to {newTheme}.</p> };
@@ -98,7 +99,7 @@ function processCommand(
     return { output: <p className="text-terminal-red text-sm">bash: theme: {newTheme}: invalid theme. Type <span className="text-terminal-green">theme</span> to see available themes.</p> };
   }
 
-  if (cmd === "theme") return { output: themesOutput() };
+  if (cmd === "theme") return { output: themesOutput(setTheme) };
 
   if (cmd === "matrix") {
     setMatrixEnabled(prev => !prev);
@@ -132,6 +133,7 @@ function processCommand(
     if (file === "skills" || file === "skills.txt") return { output: skillsOutput(), newPath: ["skills.txt"] };
     if (file === "education" || file === "education.txt") return { output: educationOutput(), newPath: ["education.txt"] };
     if (file === "experience" || file === "experience.txt") return { output: experienceOutput(), newPath: ["experience.txt"] };
+    if (file === "achievements" || file === "achievements.txt") return { output: achievementsOutput(), newPath: ["achievements.txt"] };
 
     return { output: <p className="text-terminal-red text-sm">bash: {cmd.split(" ")[0]}: {file}: No such file or directory</p> };
   }
@@ -291,9 +293,26 @@ export default function Terminal() {
       syncCursor();
     } else if (e.key === "Tab") {
       e.preventDefault();
-      const availableCommands = ["clear", "help", "/help", "whoami", "about", "skills", "education", "experience", "projects", "cd ..", "back", "theme", "matrix", "ls", "tree", "history", "cat", "nano", "time", "neofetch", "ping", "sudo", "play tictactoe", "play snake", "contact"];
+      const availableCommands = ["clear", "help", "/help", "whoami", "about", "skills", "education", "experience", "achievements", "projects", "cd ..", "back", "theme", "matrix", "ls", "tree", "history", "cat", "nano", "time", "neofetch", "ping", "sudo", "play tictactoe", "play snake", "contact"];
 
-      if (input.startsWith("cd ")) {
+      if (input.startsWith("theme ")) {
+        const partialTheme = input.slice(6).toLowerCase();
+        const matches = AVAILABLE_THEMES.filter(t => t.id.startsWith(partialTheme));
+        if (matches.length === 1) {
+          const newCmd = `theme ${matches[0].id}`;
+          setInput(newCmd);
+          setCursorPos(newCmd.length);
+        } else if (matches.length > 1) {
+          setHistory(prev => [
+            ...prev,
+            {
+              command: input,
+              output: <div className="text-terminal-cyan text-sm flex flex-wrap gap-4">{matches.map(m => <span key={m.id}>{m.id}</span>)}</div>,
+              path: pathToString(currentPath)
+            }
+          ]);
+        }
+      } else if (input.startsWith("cd ")) {
         const partialProject = input.slice(3).toLowerCase();
         const matches = projects.filter(p => p.id.startsWith(partialProject));
         if (matches.length === 1) {
@@ -313,7 +332,7 @@ export default function Terminal() {
       } else if (input.startsWith("cat ") || input.startsWith("nano ")) {
         const cmdPrefix = input.startsWith("cat ") ? "cat " : "nano ";
         const partialFile = input.slice(cmdPrefix.length).toLowerCase();
-        const availableFiles = ["about.txt", "skills.txt", "education.txt", "experience.txt"];
+        const availableFiles = ["about.txt", "skills.txt", "education.txt", "experience.txt", "achievements.txt"];
         const matches = availableFiles.filter(f => f.startsWith(partialFile));
 
         if (matches.length === 1) {
@@ -449,14 +468,14 @@ export default function Terminal() {
         )}
       </div>
       <div className="text-center py-1.5 text-[11px] md:text-xs text-foreground/40 bg-card/80 border-t border-border shrink-0">
-        © 2026 Devfolio. Made with ❤️ by {' '}
+        © 2026 Mine. Built for{' '}
         <a
-          href="https://github.com/sathishk-dev"
+          href="https://github.com/raghav-sharma-ai"
           target="_blank"
           rel="noopener noreferrer"
           className="text-terminal-green hover:underline cursor-pointer"
         >
-          SK
+          Raghav Sharma
         </a>
       </div>
     </div>

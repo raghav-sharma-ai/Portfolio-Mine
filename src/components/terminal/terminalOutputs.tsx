@@ -1,4 +1,4 @@
-import { profile, projects, education, certifications, experience, skills, type Project } from "./terminalData";
+import { profile, projects, education, certifications, experience, skills, achievements, type Project } from "./terminalData";
 import { useEffect, useState, useRef, useCallback } from "react";
 import { supabase } from "../../lib/supabase";
 import { PathSegment } from "../Terminal";
@@ -46,10 +46,12 @@ export const helpOutput = () => (
         <span className="text-foreground/70">Academic background</span>
         <span className="text-terminal-green">experience</span>
         <span className="text-foreground/70">Professional work history</span>
+        <span className="text-terminal-green">achievements</span>
+        <span className="text-foreground/70">Rankings, OSS, robotics & hackathons</span>
         <span className="text-terminal-green">back</span>
         <span className="text-foreground/70">Go back to previous view</span>
-        <span className="text-terminal-green">theme &lt;name&gt;</span>
-        <span className="text-foreground/70">Change terminal theme (e.g. dracula)</span>
+        <span className="text-terminal-green">theme [name]</span>
+        <span className="text-foreground/70">Pick or switch terminal theme (7 options)</span>
         <span className="text-terminal-green">clear</span>
         <span className="text-foreground/70">Reset terminal to home</span>
       </div>
@@ -69,6 +71,10 @@ export const defaultHelpOutput = () => (
         <span className="text-foreground/70">View portfolio projects</span>
         <span className="text-terminal-green">skills</span>
         <span className="text-foreground/70">View technical skills</span>
+        <span className="text-terminal-green">achievements</span>
+        <span className="text-foreground/70">Rankings, OSS & hackathons</span>
+        <span className="text-terminal-green">theme</span>
+        <span className="text-foreground/70">Switch terminal color theme</span>
         <span className="text-terminal-green">ls</span>
         <span className="text-foreground/70">List directory contents</span>
       </div>
@@ -76,17 +82,37 @@ export const defaultHelpOutput = () => (
   </Flicker>
 );
 
-export const themesOutput = () => (
+export const AVAILABLE_THEMES = [
+  { id: "default", label: "default", desc: "Classic Dark Terminal" },
+  { id: "dracula", label: "dracula", desc: "Dracula Violet" },
+  { id: "hacker", label: "hacker", desc: "Matrix Green" },
+  { id: "cyberpunk", label: "cyberpunk", desc: "Neon Cyberpunk" },
+  { id: "nord", label: "nord", desc: "Arctic Nord" },
+  { id: "amber", label: "amber", desc: "Retro Amber CRT" },
+  { id: "light", label: "light", desc: "Clean Light" },
+] as const;
+
+export const themesOutput = (onSelectTheme?: (theme: string) => void) => (
   <Flicker>
-    <div className="space-y-1 pl-2">
-      <p className="text-terminal-accent font-bold">Available Themes:</p>
-      <div className="flex gap-4 text-sm mt-2">
-        <span className="text-terminal-cyan">default</span>
-        <span className="text-terminal-cyan">dracula</span>
-        <span className="text-terminal-cyan">hacker</span>
-        <span className="text-terminal-cyan">light</span>
+    <div className="space-y-2 pl-2">
+      <p className="text-terminal-accent font-bold">Available Themes (click an option or type <span className="text-terminal-green">theme &lt;name&gt;</span>):</p>
+      <div className="flex flex-wrap gap-2 text-xs sm:text-sm mt-2">
+        {AVAILABLE_THEMES.map((t) => (
+          <button
+            key={t.id}
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              onSelectTheme?.(t.id);
+            }}
+            className="px-2.5 py-1 rounded border border-border bg-secondary/40 hover:border-terminal-green hover:bg-terminal-green/15 text-terminal-cyan transition-colors cursor-pointer"
+            title={t.desc}
+          >
+            {t.label} <span className="text-terminal-muted text-[11px]">· {t.desc}</span>
+          </button>
+        ))}
       </div>
-      <p className="text-foreground/50 text-xs mt-2">Usage: <span className="text-terminal-green">theme dracula</span></p>
+      <p className="text-foreground/50 text-xs mt-1">Usage: <span className="text-terminal-green">theme dracula</span> · <span className="text-terminal-green">theme cyberpunk</span> · <span className="text-terminal-green">theme amber</span></p>
     </div>
   </Flicker>
 );
@@ -140,7 +166,12 @@ export const projectsOutput = () => (
     {projects.map((p, i) => (
       <Flicker key={p.id} delay={i * 80}>
         <div className="border border-border rounded-md p-3 bg-secondary/30 relative terminal-scanline overflow-hidden">
-          <p className="text-terminal-cyan font-bold text-sm">{p.name} <span className="text-terminal-muted text-xs font-normal">({p.id})</span></p>
+          <p className="text-terminal-cyan font-bold text-sm">
+            {p.name} <span className="text-terminal-muted text-xs font-normal">({p.id})</span>
+            {p.status && (p.status === "Under Development" || p.status === "In Development") && (
+              <span className="text-terminal-yellow text-xs font-normal ml-2">[{p.status}]</span>
+            )}
+          </p>
           <p className="text-terminal-magenta text-xs mt-0.5">{p.tech}</p>
           <p className="text-foreground/60 text-xs mt-1">{p.desc}</p>
         </div>
@@ -155,7 +186,14 @@ export const projectDetailOutput = (project: Project) => (
       <p className="text-terminal-accent font-bold">~/projects/{project.id}</p>
       <div className="border border-border rounded-md p-4 bg-secondary/30 relative terminal-scanline overflow-hidden space-y-3">
         <div>
-          <p className="text-terminal-cyan font-bold">{project.name}</p>
+          <p className="text-terminal-cyan font-bold">
+            {project.name}
+            {project.status && (
+              <span className={`text-xs font-normal ml-2 ${project.status === "Shipped" || project.status === "Active" ? "text-terminal-green" : "text-terminal-yellow"}`}>
+                [{project.status}]
+              </span>
+            )}
+          </p>
           <p className="text-terminal-magenta text-xs mt-0.5">{project.tech}</p>
         </div>
         <p className="text-foreground/70 text-sm">{project.details}</p>
@@ -170,11 +208,25 @@ export const projectDetailOutput = (project: Project) => (
             ))}
           </ul>
         </div>
-        <div className="text-xs">
-          <span className="text-terminal-muted">Link: </span>
-          <a href={`https://${project.link}`} target="_blank" rel="noopener noreferrer" className="text-terminal-blue hover:underline cursor-pointer">
-            {project.link}
-          </a>
+        <div className="text-xs space-y-1">
+          <div>
+            <span className="text-terminal-muted">GitHub: </span>
+            {project.link ? (
+              <a href={`https://${project.link}`} target="_blank" rel="noopener noreferrer" className="text-terminal-blue hover:underline cursor-pointer">
+                {project.link}
+              </a>
+            ) : (
+              <span className="text-foreground/50 italic">Repository link pending / private</span>
+            )}
+          </div>
+          {project.liveLink && (
+            <div>
+              <span className="text-terminal-muted">Live: </span>
+              <a href={`https://${project.liveLink}`} target="_blank" rel="noopener noreferrer" className="text-terminal-green hover:underline cursor-pointer">
+                {project.liveLink}
+              </a>
+            </div>
+          )}
         </div>
       </div>
       <p className="text-foreground/50 text-xs">Type <span className="text-terminal-green">back</span> or <span className="text-terminal-green">cd ..</span> to return</p>
@@ -194,13 +246,23 @@ export const infoOutput = () => (
         <div className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-sm mt-3">
           <span className="text-terminal-muted">Email</span>
           <a href={`mailto:${profile?.email}`} className="text-terminal-blue hover:underline cursor-pointer">{profile?.email}</a>
-          <span className="text-terminal-muted">GitHub</span>
-          <a href={`https://${profile?.github}`} target="_blank" rel="noopener noreferrer" className="text-terminal-blue hover:underline cursor-pointer">{profile?.github}</a>
-          <span className="text-terminal-muted">LinkedIn</span>
-          <a href={`https://${profile?.linkedin}`} target="_blank" rel="noopener noreferrer" className="text-terminal-blue hover:underline cursor-pointer">{profile?.linkedin}</a>
+          <span className="text-terminal-muted">Links</span>
+          <div className="flex flex-wrap items-center gap-3">
+            <a href={`https://${profile?.github}`} target="_blank" rel="noopener noreferrer" className="text-terminal-blue hover:underline cursor-pointer">GitHub ↗</a>
+            <span className="text-terminal-muted">·</span>
+            <a href={`https://${profile?.linkedin}`} target="_blank" rel="noopener noreferrer" className="text-terminal-blue hover:underline cursor-pointer">LinkedIn ↗</a>
+            <span className="text-terminal-muted">·</span>
+            <a href={`https://${profile?.codeforces}`} target="_blank" rel="noopener noreferrer" className="text-terminal-blue hover:underline cursor-pointer">Codeforces ↗</a>
+          </div>
           <span className="text-terminal-muted">Location</span>
           <span className="text-foreground/70">{profile?.location}</span>
         </div>
+        {profile?.interests && profile.interests.length > 0 && (
+          <div className="pt-2 border-t border-border/50 text-xs">
+            <span className="text-terminal-yellow font-bold">Interests: </span>
+            <span className="text-foreground/70">{profile.interests.join(" · ")}</span>
+          </div>
+        )}
       </div>
     </div>
   </Flicker>
@@ -221,7 +283,7 @@ export const educationOutput = () => (
     ))}
     <Flicker delay={200}>
       <div className="border border-border rounded-md p-3 bg-secondary/30 relative terminal-scanline overflow-hidden">
-        <p className="text-terminal-cyan font-bold text-sm">Certifications</p>
+        <p className="text-terminal-cyan font-bold text-sm">Honors, Competitive Programming & Certifications</p>
         <ul className="text-foreground/60 text-xs mt-1 space-y-0.5 list-disc list-inside">
           {certifications.map((c) => <li key={c}>{c}</li>)}
         </ul>
@@ -256,6 +318,37 @@ export const experienceOutput = () => (
   </div>
 );
 
+export const achievementsOutput = () => (
+  <div className="space-y-2 pl-2">
+    <Flicker><p className="text-terminal-accent font-bold">~/achievements</p></Flicker>
+    {achievements.map((a, i) => (
+      <Flicker key={a.title} delay={i * 90}>
+        <div className="border border-border rounded-md p-3 bg-secondary/30 relative terminal-scanline overflow-hidden">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <p className="text-terminal-cyan font-bold text-sm">{a.title}</p>
+            <span className="text-terminal-green text-[11px] font-bold border border-terminal-green/40 bg-terminal-green/10 px-1.5 py-0.5 rounded">
+              {a.badge}
+            </span>
+          </div>
+          <div className="flex items-center gap-2 mt-0.5">
+            <span className="text-terminal-yellow text-xs">{a.org}</span>
+            <span className="text-terminal-muted text-xs">·</span>
+            <span className="text-terminal-muted text-xs">{a.period}</span>
+          </div>
+          <ul className="text-foreground/60 text-xs mt-1.5 space-y-0.5">
+            {a.highlights.map((h) => (
+              <li key={h} className="flex gap-1.5">
+                <span className="text-terminal-green">▸</span>
+                <span>{h}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </Flicker>
+    ))}
+  </div>
+);
+
 export const lsOutput = (path: string[]) => {
   const getDirContents = () => {
     if (path.length === 0) {
@@ -266,6 +359,7 @@ export const lsOutput = (path: string[]) => {
           <span className="text-foreground/80">skills.txt</span>
           <span className="text-foreground/80">education.txt</span>
           <span className="text-foreground/80">experience.txt</span>
+          <span className="text-foreground/80">achievements.txt</span>
         </div>
       );
     }
@@ -339,31 +433,24 @@ export const neofetchOutput = () => {
   return (
     <Flicker>
       <div className="flex flex-col sm:flex-row gap-6 pl-2 font-mono text-xs sm:text-sm">
-        <div className="text-terminal-accent select-none font-bold whitespace-pre leading-tight">
-          {`       .
-      .o.
-     .o°o.
-    .o°°°o.
-   .o°°°°°o.
-  .o°°°°°°°o.
- .o°°°°°°°°°o.
-.o°°°°°°°°°°°o.
- °°°°°°°°°°°°°
-    |_|  |_|  `}
+        <div className="text-terminal-accent select-none font-bold whitespace-pre leading-tight flex items-center">
+          {`+-------------+
+| >_ Mine     |
+| $ python3   |
+| [OK] ready  |
++-------------+`}
         </div>
         <div className="flex flex-col justify-center space-y-1">
-          <p><span className="text-terminal-cyan font-bold">visitor</span><span className="text-foreground/80">@</span><span className="text-terminal-green font-bold">terminal-portfolio</span></p>
-          <p className="text-terminal-muted">-------------------------</p>
-          <p><span className="text-terminal-blue font-bold">OS</span>: Web OS (Browser)</p>
-          <p><span className="text-terminal-blue font-bold">Host</span>: Vercel / Netlify Local</p>
-          <p><span className="text-terminal-blue font-bold">Kernel</span>: React 18</p>
-          <p><span className="text-terminal-blue font-bold">Uptime</span>: Just woke up</p>
-          <p><span className="text-terminal-blue font-bold">Packages</span>: 42 (npm)</p>
-          <p><span className="text-terminal-blue font-bold">Shell</span>: zsh-react</p>
-          <p><span className="text-terminal-blue font-bold">Resolution</span>: {typeof window !== 'undefined' ? `${window.innerWidth}x${window.innerHeight}` : '1920x1080'}</p>
-          <p><span className="text-terminal-blue font-bold">UI</span>: Tailwind CSS Terminal Theme</p>
-          <p><span className="text-terminal-blue font-bold">CPU</span>: Intel Core i9 (WebAssembly bounds)</p>
-          <p><span className="text-terminal-blue font-bold">Memory</span>: 1024MB / 16384MB</p>
+          <p><span className="text-terminal-cyan font-bold">raghav-sharma-ai</span><span className="text-foreground/80">@</span><span className="text-terminal-green font-bold">MacBook-Pro</span></p>
+          <p className="text-terminal-muted">-----------------------------</p>
+          <p><span className="text-terminal-blue font-bold">OS</span>: macOS 27.3 (arm64)</p>
+          <p><span className="text-terminal-blue font-bold">Host</span>: MacBook Pro (Mac17,9)</p>
+          <p><span className="text-terminal-blue font-bold">Kernel</span>: Darwin 27.3.0</p>
+          <p><span className="text-terminal-blue font-bold">Shell</span>: zsh</p>
+          <p><span className="text-terminal-blue font-bold">Resolution</span>: {typeof window !== 'undefined' ? `${window.innerWidth}x${window.innerHeight}` : '1512x982'}</p>
+          <p><span className="text-terminal-blue font-bold">UI</span>: Mine Terminal · Tailwind CSS</p>
+          <p><span className="text-terminal-blue font-bold">CPU</span>: Apple M5 Pro (15-Core: 5S + 10P)</p>
+          <p><span className="text-terminal-blue font-bold">Memory</span>: 24 GB Unified Memory</p>
           <div className="flex gap-2 mt-2">
             <div className="w-3 h-3 bg-terminal-red"></div>
             <div className="w-3 h-3 bg-terminal-green"></div>
@@ -1041,6 +1128,7 @@ export const SnakeGameOutput = ({ onClose }: { onClose: () => void }) => {
 };
 
 export const treeOutput = () => {
+  const categories = Array.from(new Set(projects.map((p) => p.category)));
   return (
     <div className="pl-2 space-y-0.5 font-mono text-sm text-foreground/80">
       <div>.</div>
@@ -1048,15 +1136,28 @@ export const treeOutput = () => {
       <div>├── <span className="text-terminal-cyan">skills.txt</span></div>
       <div>├── <span className="text-terminal-cyan">education.txt</span></div>
       <div>├── <span className="text-terminal-cyan">experience.txt</span></div>
+      <div>├── <span className="text-terminal-cyan">achievements.txt</span></div>
       <div>└── <span className="text-terminal-blue font-bold">projects/</span></div>
-      <div>    ├── <span className="text-terminal-blue font-bold">web/</span></div>
-      <div>    │   ├── <span className="text-terminal-cyan">ecommerce.md</span></div>
-      <div>    │   ├── <span className="text-terminal-cyan">portfolio.md</span></div>
-      <div>    │   └── <span className="text-terminal-cyan">dashboard.md</span></div>
-      <div>    ├── <span className="text-terminal-blue font-bold">cli/</span></div>
-      <div>    │   └── <span className="text-terminal-cyan">terminal-app.md</span></div>
-      <div>    └── <span className="text-terminal-blue font-bold">infra/</span></div>
-      <div>        └── <span className="text-terminal-cyan">aws-scripts.md</span></div>
+      {categories.map((cat, catIdx) => {
+        const isLastCat = catIdx === categories.length - 1;
+        const catBranch = isLastCat ? "└──" : "├──";
+        const childPrefix = isLastCat ? "        " : "    │   ";
+        const catProjects = projects.filter((p) => p.category === cat);
+        return (
+          <div key={cat}>
+            <div>{"    "}{catBranch} <span className="text-terminal-blue font-bold">{cat}/</span></div>
+            {catProjects.map((proj, projIdx) => {
+              const isLastProj = projIdx === catProjects.length - 1;
+              const projBranch = isLastProj ? "└──" : "├──";
+              return (
+                <div key={proj.id}>
+                  <span className="whitespace-pre">{childPrefix}</span>{projBranch} <span className="text-terminal-cyan">{proj.id}</span>
+                </div>
+              );
+            })}
+          </div>
+        );
+      })}
     </div>
   );
 };
@@ -1105,7 +1206,12 @@ export const ContactFormOutput = ({ onClose }: { onClose: () => void }) => {
       setInputVal("");
 
       try {
-        const formspreeId = import.meta.env.VITE_FORMSPREE_ID || "movqlaba";
+        const formspreeId = import.meta.env.VITE_FORMSPREE_ID?.trim();
+        if (!formspreeId || formspreeId === "yourformspreeId") {
+          setStep(4);
+          setTimeout(handleClose, 2500);
+          return;
+        }
         const response = await fetch(`https://formspree.io/f/${formspreeId}`, {
           method: "POST",
           headers: {
@@ -1181,7 +1287,22 @@ export const ContactFormOutput = ({ onClose }: { onClose: () => void }) => {
       )}
 
       {step === 3 && <div className="text-terminal-yellow animate-pulse">Sending message... Please wait.</div>}
-      {step === 4 && <div className="text-terminal-green font-bold">[OK] Message transmitted successfully!</div>}
+      {step === 4 && (
+        <div className="space-y-1">
+          <div className="text-terminal-green font-bold">[OK] Message ready / transmitted!</div>
+          {(!import.meta.env.VITE_FORMSPREE_ID || import.meta.env.VITE_FORMSPREE_ID === "yourformspreeId") && (
+            <div className="text-xs text-foreground/70">
+              Direct email:{" "}
+              <a
+                href={`mailto:${profile.email}?subject=${encodeURIComponent(`Portfolio Contact from ${name}`)}&body=${encodeURIComponent(`From: ${name} (${email})\n\n${message}`)}`}
+                className="text-terminal-blue hover:underline"
+              >
+                {profile.email}
+              </a>
+            </div>
+          )}
+        </div>
+      )}
       {step === 5 && <div className="text-terminal-red">[ERROR] Failed to transmit message.</div>}
     </div>
   );
@@ -1248,14 +1369,15 @@ export const welcomeMessage = () => (
   <div className="space-y-4 text-sm mt-2">
     <div className="space-y-1">
       <pre className="text-terminal-green text-xs leading-tight terminal-glow">{`
-  ____             _____      _ _       
- |  _ \\  _____   _|  ___|__  | (_) ___  
- | | | |/ _ \\ \\ / / |_ / _ \\ | | |/ _ \\ 
- | |_| |  __/\\ V /|  _| (_) || | | (_) |
- |____/ \\___| \\_/ |_|  \\___/ |_|_|\\___/ 
+  __  __ _            
+ |  \\/  (_)           
+ | \\  / |_ _ __   ___ 
+ | |\\/| | | '_ \\ / _ \\
+ | |  | | | | | |  __/
+ |_|  |_|_|_| |_|\\___|
 `}</pre>
       <p className="text-foreground/70 mt-2">
-        Welcome to my interactive portfolio. Here are the available commands to explore:
+        Welcome to <span className="text-terminal-green font-bold">Mine</span> — Raghav Sharma's interactive terminal portfolio. Explore with these commands:
       </p>
     </div>
     {defaultHelpOutput()}

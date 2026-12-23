@@ -164,6 +164,111 @@
     --terminal-muted: 240 3.8% 60%;
     --terminal-accent: 240 10% 30%;
   }
+
+  [data-theme="cyberpunk"] {
+    --background: 265 45% 8%;
+    --foreground: 300 100% 92%;
+    --card: 265 40% 11%;
+    --card-foreground: 300 100% 92%;
+    --popover: 265 40% 11%;
+    --popover-foreground: 300 100% 92%;
+    --primary: 320 100% 60%;
+    --primary-foreground: 265 45% 8%;
+    --secondary: 265 35% 16%;
+    --secondary-foreground: 300 100% 92%;
+    --muted: 265 35% 16%;
+    --muted-foreground: 280 25% 58%;
+    --accent: 265 35% 16%;
+    --accent-foreground: 300 100% 92%;
+    --destructive: 350 100% 60%;
+    --destructive-foreground: 300 100% 92%;
+    --border: 290 45% 24%;
+    --input: 290 45% 24%;
+    --ring: 320 100% 60%;
+
+    --terminal-bg: 265 45% 8%;
+    --terminal-header: 265 40% 11%;
+    --terminal-green: 165 100% 50%;
+    --terminal-yellow: 54 100% 60%;
+    --terminal-red: 345 100% 60%;
+    --terminal-blue: 195 100% 60%;
+    --terminal-cyan: 185 100% 55%;
+    --terminal-magenta: 320 100% 65%;
+    --terminal-prompt: 320 100% 65%;
+    --terminal-cursor: 54 100% 60%;
+    --terminal-muted: 280 25% 55%;
+    --terminal-accent: 54 100% 60%;
+  }
+
+  [data-theme="nord"] {
+    --background: 220 16% 22%;
+    --foreground: 218 27% 92%;
+    --card: 220 16% 18%;
+    --card-foreground: 218 27% 92%;
+    --popover: 220 16% 18%;
+    --popover-foreground: 218 27% 92%;
+    --primary: 193 43% 67%;
+    --primary-foreground: 220 16% 18%;
+    --secondary: 220 16% 26%;
+    --secondary-foreground: 218 27% 92%;
+    --muted: 220 16% 26%;
+    --muted-foreground: 219 16% 58%;
+    --accent: 220 16% 26%;
+    --accent-foreground: 218 27% 92%;
+    --destructive: 354 42% 56%;
+    --destructive-foreground: 218 27% 92%;
+    --border: 220 16% 30%;
+    --input: 220 16% 30%;
+    --ring: 193 43% 67%;
+
+    --terminal-bg: 220 16% 22%;
+    --terminal-header: 220 16% 18%;
+    --terminal-green: 92 28% 65%;
+    --terminal-yellow: 40 71% 73%;
+    --terminal-red: 354 42% 56%;
+    --terminal-blue: 210 34% 63%;
+    --terminal-cyan: 193 43% 67%;
+    --terminal-magenta: 311 20% 63%;
+    --terminal-prompt: 193 43% 67%;
+    --terminal-cursor: 193 43% 67%;
+    --terminal-muted: 219 16% 58%;
+    --terminal-accent: 40 71% 73%;
+  }
+
+  [data-theme="amber"] {
+    --background: 30 25% 6%;
+    --foreground: 38 95% 62%;
+    --card: 30 25% 9%;
+    --card-foreground: 38 95% 62%;
+    --popover: 30 25% 9%;
+    --popover-foreground: 38 95% 62%;
+    --primary: 38 100% 55%;
+    --primary-foreground: 30 25% 6%;
+    --secondary: 30 30% 13%;
+    --secondary-foreground: 38 95% 62%;
+    --muted: 30 30% 13%;
+    --muted-foreground: 35 45% 42%;
+    --accent: 30 30% 13%;
+    --accent-foreground: 38 95% 62%;
+    --destructive: 10 90% 55%;
+    --destructive-foreground: 38 95% 62%;
+    --border: 35 45% 22%;
+    --input: 35 45% 22%;
+    --ring: 38 100% 55%;
+
+    --terminal-bg: 30 25% 6%;
+    --terminal-header: 30 25% 9%;
+    --terminal-green: 38 100% 58%;
+    --terminal-yellow: 45 100% 65%;
+    --terminal-red: 12 95% 58%;
+    --terminal-blue: 35 90% 68%;
+    --terminal-cyan: 42 100% 72%;
+    --terminal-magenta: 28 95% 60%;
+    --terminal-prompt: 38 100% 58%;
+    --terminal-cursor: 45 100% 65%;
+    --terminal-muted: 35 45% 42%;
+    --terminal-accent: 45 100% 65%;
+  }
 }
 
 @layer base {

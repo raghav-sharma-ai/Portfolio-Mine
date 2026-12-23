@@ -1,155 +1,114 @@
-# 👩‍💻 Terminal Portfolio 🚀
+# Mine — Interactive Terminal Portfolio
 
-> A sleek, fully responsive, hacker-style terminal portfolio for developers, software engineers, and tech enthusiasts.
+> Interactive CLI-style developer & quantitative researcher portfolio for **Raghav Sharma** (`@raghav-sharma-ai`).
 
-This project is a React-based interactive terminal portfolio that simulates a real command-line interface. It's designed to showcase your skills, experience, projects, and educational background in a unique and engaging way.
+Built with React, TypeScript, Vite, and Tailwind CSS, **Mine** simulates a responsive Linux/macOS terminal right in the browser — complete with a virtual filesystem, interactive commands, 7 switchable color themes, mini-games, Easter eggs, and a built-in downloadable Resume PDF.
 
-## ✨ Features
+---
 
-- **💻 Interactive Command Line:** Navigate your portfolio using classic terminal commands (`help`, `whoami`, `experience`, `projects`, `skills`, `ls`, `tree`, `history`, `clear`, `cat`/`nano`).
-- **🕹️ Native Mini-Games:**
-  - `play snake`: Classic Snake game with a dynamically toggleable **Global Cloud Leaderboard** to save high scores across all visitors.
-  - `play tictactoe`: Play against a friend locally or challenge the unbeatable **"Pro AI" (Minimax algorithm)**.
-- **🎨 Theme Switcher:** Change the color palette instantly with commands like `theme dracula` or `theme hacker`.
-- **📂 Virtual File System:** Experience realistic navigation with directory listing (`ls`, `tree`) and file reading (`cat about.txt`).
-- **👾 Easter Eggs:** Toggle a falling ASCII Matrix code animation with `matrix` or discover hidden troll commands like `rm -rf /` or `sudo`.
-- **✉️ Interactive Contact:** Send a message directly from the command line using the `contact` command.
-- **⚡ Advanced Autocomplete:** Use the `Tab` key for smart command and file autocompletion (displays inline suggestions when multiple matches exist).
-- **📱 Fully Responsive:** Carefully crafted to look perfect on desktop, tablet, and mobile devices (with scaled-down typography for smaller screens).
-- **🚀 Fast & Modern:** Built with React, Vite, TypeScript, and Tailwind CSS.
-- **🛠️ Easy to Customize:** All of the content (bio, projects, experience, education, skills) is centralized in a single data file for effortless updates.
+## Features
 
-## 🚀 Quick Start
+- **Interactive Shell**: Explore using terminal commands (`help`, `whoami`, `projects`, `cd <project-id>`, `skills`, `experience`, `education`, `achievements`, `ls`, `tree`, `cat`, `nano`, `history`, `neofetch`, `time`, `ping`, `contact`, `clear`).
+- **Virtual Filesystem**: Navigate directories (`~`, `~/projects`, `~/projects/quant`, `~/projects/ai-ml`, `~/projects/systems`, `~/projects/web`) and inspect files with `ls`, `tree`, `cd`, `back`, `cat`, and `nano`.
+- **7 Clickable Themes**: Run `theme` to pick from `default`, `dracula`, `hacker`, `cyberpunk`, `nord`, `amber`, and `light` — or type `theme <name>` directly with `Tab` autocomplete.
+- **Native Mini-Games**:
+  - `play tictactoe` — Local PvP or unbeatable **Pro AI** (Minimax algorithm).
+  - `play snake` — Classic Snake with keyboard arrows, on-screen D-pad, and optional Supabase global leaderboard.
+- **Smart Autocomplete & History**: `Tab` completion for commands, project IDs, files, and themes, plus `↑` / `↓` arrow-key command history.
+- **Easter Eggs**: Matrix falling-code overlay (`matrix`), `sudo` unlock, and read-only filesystem prank (`rm -rf /`).
+- **Built-in Resume PDF**: One-click access to the 1-page ATS-friendly resume with clickable GitHub, LinkedIn, and Codeforces links (`/resume.pdf`).
+- **Fully Responsive**: Scales cleanly across desktop, tablet, and mobile screens.
 
-1. **Clone the repository:**
-   ```bash
-   git clone https://github.com/sathishk-dev/terminal-portfolio.git
-   cd terminal-portfolio
-   ```
+---
 
-2. **Install dependencies:**
-   ```bash
-   npm install
-   ```
+## Available Commands
 
-3. **Run the development server:**
-   ```bash
-   npm run dev
-   ```
+| Command | Description |
+| --- | --- |
+| `/help` or `help` | Show all available commands |
+| `whoami` / `about` | Bio, clickable links (GitHub, LinkedIn, Codeforces), email & interests |
+| `projects` / `project` | List all shipped and in-development projects |
+| `cd <project-id>` | Open detailed view for a project (e.g. `cd quantmine`, `cd click`) |
+| `skills` | Animated ASCII skill proficiency bars |
+| `experience` | WorldQuant BRAIN & Open Source experience |
+| `education` | Academic background & certifications |
+| `achievements` | Global Rank #10, Open Source PRs, VajraX Semi-Finalist, ICPC & hackathons |
+| `ls` / `tree` | Browse the virtual directory structure |
+| `cat <file>` / `nano <file>` | Read `about.txt`, `skills.txt`, `education.txt`, `experience.txt`, `achievements.txt` |
+| `theme [name]` | Open clickable theme picker or switch directly (`default`, `dracula`, `hacker`, `cyberpunk`, `nord`, `amber`, `light`) |
+| `neofetch` | Display MacBook Pro (M5 Pro) system info & custom `Mine` ASCII box |
+| `contact` | Interactive CLI contact flow (Formspree or direct email fallback) |
+| `play snake` / `play tictactoe` | Play interactive mini-games inside the terminal |
+| `ping <host>` / `time` / `history` | Classic shell utilities |
+| `matrix` / `sudo` / `clear` | Toggle Matrix rain, Easter egg, or reset terminal |
 
-4. **Build for production:**
-   ```bash
-   npm run build
-   ```
+---
 
-## 🔐 Environment Variables
+## Tech Stack
 
-### 1. Contact Form (Formspree)
-To enable the interactive contact form, you need to set up a free account at [Formspree](https://formspree.io/) and get your Form ID. *If no ID is provided, it will default to the developer's test ID.*
+- **Frontend**: React 18, TypeScript, Vite (SWC)
+- **Styling**: Tailwind CSS, CSS Custom Properties (7 themes), JetBrains Mono
+- **Icons**: Lucide React
+- **Optional Integrations**: Formspree (CLI contact form), Supabase (Snake global leaderboard)
 
-### 2. Snake Game Global Leaderboard (Supabase) - *Optional*
-If you want the Snake game to have a global, cloud-saved "Top 5 Hunters" leaderboard, you can configure [Supabase](https://supabase.com/):
-1. Create a `leaderboard` table with columns: `id`, `username` (text), `score` (int), `created_at`, `updated_at`.
-2. Disable **Row Level Security (RLS)** for the `leaderboard` table.
-3. *If you don't want cloud saves, set `VITE_SHOW_LEADERBOARD=false`.* The game will gracefully fall back to a standard offline Snake game without asking for usernames!
+---
 
-Create a `.env` file in the root directory and add your variables:
+## Quick Start (Local Development)
+
+```bash
+git clone https://github.com/raghav-sharma-ai/Portfolio-Mine.git
+cd Portfolio-Mine
+npm install
+npm run dev
+```
+
+Open `http://localhost:8080/` in your browser.
+
+### Production Build
+
+```bash
+npm run build
+npm run preview
+```
+
+---
+
+## Environment Variables (Optional)
+
+Create a `.env` file in the project root (see `temp.env` for reference):
+
 ```env
-# 1. Contact Form
-VITE_FORMSPREE_ID=your_form_id_here
+# Optional: Formspree ID for the `contact` command (falls back to mailto: if unset)
+VITE_FORMSPREE_ID=
 
-# 2. Supabase Leaderboard Config
-VITE_SHOW_LEADERBOARD=true
-VITE_SUPABASE_URL=https://your-project.supabase.co
-VITE_SUPABASE_ANON_KEY=your_anon_key_here
+# Optional: Enable global Snake leaderboard via Supabase
+VITE_SHOW_LEADERBOARD=false
+VITE_SUPABASE_URL=
+VITE_SUPABASE_ANON_KEY=
 ```
 
-## 🛠️ How to Customize (Make It Yours!)
+---
 
-To populate the portfolio with your own information, you **only need to update one file**. 
+## Deploying to Netlify
 
-Navigate to `src/components/terminal/terminalData.ts` and modify the existing data structures.
+1. Import `raghav-sharma-ai/Portfolio-Mine` in [Netlify](https://app.netlify.com/).
+2. Set:
+   - **Build command**: `npm run build`
+   - **Publish directory**: `dist`
+3. *(Optional)* Add `VITE_FORMSPREE_ID` under **Site configuration → Environment variables**.
+4. Deploy — `public/_redirects` is already included for SPA routing.
 
-### 1. Profile Data (`profileData`)
-Update your name, title, GitHub handle, location, bio, and technical skills.
+---
 
-```typescript
-export const profileData = {
-  name: "Your Name",
-  title: "Software Developer",
-  github: "github.com/yourusername",
-  location: "Your City, Country",
-  bio: "A brief description about who you are and what you do.",
-  resume: "/resume.pdf" // Path to your downloadable resume
-};
-```
+## Customization
 
-### 2. Skills Data (`skills`)
-Add your technical skills and their proficiency percentages for the animated ASCII progress bar output.
+All personal details, projects, skills, education, experience, and achievements are centralized in:
 
-```typescript
-export const skills = [
-  { name: "JavaScript/TypeScript", percent: 95 },
-  { name: "React", percent: 90 },
-  // Add more skills...
-];
-```
+- `src/components/terminal/terminalData.ts`
 
-### 3. Experience Data (`experienceData`)
-Add your work history. Each object represents a different role.
+---
 
-```typescript
-export const experienceData = [
-  {
-    role: "Senior Frontend Engineer",
-    company: "Tech Corp",
-    period: "2022 - Present",
-    desc: "Led the development of the core product..."
-  },
-  // Add more experiences...
-];
-```
+## Credits & Attribution
 
-### 4. Education Data (`educationData`)
-List your degrees, certifications, and educational background.
-
-```typescript
-export const educationData = [
-  {
-    degree: "B.S. Computer Science",
-    school: "University Name",
-    year: "2018 - 2022",
-    desc: "Relevant coursework, clubs, honors..."
-  },
-  // Add more education...
-];
-```
-
-### 5. Projects Data (`projectsData`)
-Showcase your best work. Use `features` to highlight specific functionalities, and `category` to group them when using `ls`.
-
-```typescript
-export const projectsData = [
-  {
-    id: "project-1", // Used for the `cd project-1` command
-    name: "My Awesome Project",
-    tech: "React • Node.js • MongoDB",
-    desc: "A brief summary of what the project is.",
-    details: "A more in-depth description shown when viewing the project details.",
-    category: "web", // For directory grouping in `ls`
-    features: [
-      "Feature one",
-      "Feature two",
-      "Feature three"
-    ],
-    link: "github.com/yourusername/project-1"
-  },
-  // Add more projects...
-];
-```
-
-## 🌐 Deployment
-
-This project can be easily deployed to platforms like **Netlify**, **Vercel**, or **GitHub Pages**. Since it's built with Vite, simply set the build command to `npm run build` and the publish directory to `dist/`.
-
-*If you like this template, consider giving it a ⭐ on GitHub!*
+- Built on top of the open-source [terminal-portfolio](https://github.com/sathishk-dev/terminal-portfolio) template by Sathishkumar S (`sathishk-dev`).
+- Customized and extended for **Raghav Sharma** (`raghav-sharma-ai`).
