@@ -1206,12 +1206,7 @@ export const ContactFormOutput = ({ onClose }: { onClose: () => void }) => {
       setInputVal("");
 
       try {
-        const formspreeId = import.meta.env.VITE_FORMSPREE_ID?.trim();
-        if (!formspreeId || formspreeId === "yourformspreeId") {
-          setStep(4);
-          setTimeout(handleClose, 2500);
-          return;
-        }
+        const formspreeId = import.meta.env.VITE_FORMSPREE_ID?.trim() || "xdezpydw";
         const response = await fetch(`https://formspree.io/f/${formspreeId}`, {
           method: "POST",
           headers: {
@@ -1287,22 +1282,7 @@ export const ContactFormOutput = ({ onClose }: { onClose: () => void }) => {
       )}
 
       {step === 3 && <div className="text-terminal-yellow animate-pulse">Sending message... Please wait.</div>}
-      {step === 4 && (
-        <div className="space-y-1">
-          <div className="text-terminal-green font-bold">[OK] Message ready / transmitted!</div>
-          {(!import.meta.env.VITE_FORMSPREE_ID || import.meta.env.VITE_FORMSPREE_ID === "yourformspreeId") && (
-            <div className="text-xs text-foreground/70">
-              Direct email:{" "}
-              <a
-                href={`mailto:${profile.email}?subject=${encodeURIComponent(`Portfolio Contact from ${name}`)}&body=${encodeURIComponent(`From: ${name} (${email})\n\n${message}`)}`}
-                className="text-terminal-blue hover:underline"
-              >
-                {profile.email}
-              </a>
-            </div>
-          )}
-        </div>
-      )}
+      {step === 4 && <div className="text-terminal-green font-bold">[OK] Message transmitted successfully!</div>}
       {step === 5 && <div className="text-terminal-red">[ERROR] Failed to transmit message.</div>}
     </div>
   );
