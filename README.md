@@ -2,6 +2,8 @@
 
 > Interactive CLI-style developer & quantitative researcher portfolio for **Raghav Sharma** (`@raghav-sharma-ai`).
 
+**Live Site:** [https://raghavsharma-nine.vercel.app](https://raghavsharma-nine.vercel.app)
+
 Built with React, TypeScript, Vite, and Tailwind CSS, **Mine** simulates a responsive Linux/macOS terminal right in the browser — complete with a virtual filesystem, interactive commands, 7 switchable color themes, mini-games, Easter eggs, and a built-in downloadable Resume PDF.
 
 ---
@@ -89,14 +91,17 @@ VITE_SUPABASE_ANON_KEY=
 
 ---
 
-## Deploying to Netlify
+## Deployment
 
-1. Import `raghav-sharma-ai/Portfolio-Mine` in [Netlify](https://app.netlify.com/).
+Live on **Vercel**: [https://raghavsharma-nine.vercel.app](https://raghavsharma-nine.vercel.app)
+
+To deploy your own fork on **Vercel** or **Netlify**:
+1. Import `raghav-sharma-ai/Portfolio-Mine`.
 2. Set:
    - **Build command**: `npm run build`
-   - **Publish directory**: `dist`
-3. *(Optional)* Add `VITE_FORMSPREE_ID` under **Site configuration → Environment variables**.
-4. Deploy — `public/_redirects` is already included for SPA routing.
+   - **Output / Publish directory**: `dist`
+3. *(Optional)* Add `VITE_FORMSPREE_ID` under **Environment Variables**.
+4. Deploy.
 
 ---
 
